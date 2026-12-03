@@ -1112,6 +1112,69 @@ select.form-control {
 }
 
 
+/* =========================================
+   QR KOD SUMBANGAN BANK SJAM
+   RESPONSIF TELEFON, TABLET DAN PC
+   ========================================= */
+
+.bank-qr-section {
+  grid-column: 1 / -1;
+  width: 100%;
+  margin: 12px auto 20px auto;
+  padding: 20px 16px;
+  text-align: center;
+  background: #fdfaf2;
+  border: 1px solid rgba(212, 163, 75, 0.4);
+  border-radius: 14px;
+}
+
+.bank-qr-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--navy-dark);
+  margin-bottom: 6px;
+}
+
+.bank-qr-description {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+}
+
+.bank-qr-image {
+  display: block;
+  width: 230px;
+  max-width: 75vw;
+  height: auto;
+  margin: 0 auto;
+  padding: 8px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  object-fit: contain;
+}
+
+.bank-qr-note {
+  font-size: 0.82rem;
+  color: #64748b;
+  margin-top: 12px;
+  line-height: 1.5;
+}
+
+/* Telefon kecil */
+@media (max-width: 520px) {
+  .bank-qr-section {
+    padding: 18px 12px;
+  }
+
+  .bank-qr-image {
+    width: 220px;
+    max-width: 75vw;
+  }
+}
+
+
+
 </style>
 </head>
 <body>
@@ -1430,7 +1493,7 @@ Berpakaian Batik- Tetamu Jemputan
 
   
 <p style="margin-bottom: 10px;">
-  * Dengan segala hormatnya, kami memohon sumbangan ikhlas daripada Tuan/Puan bagi membantu menjayakan majlis ini. Sumbangan minimum adalah RM20 dan ke atas. Segala sumbangan serta sokongan Tuan/Puan amat kami hargai.
+  * Dengan segala hormatnya, kami memohon sumbangan ikhlas daripada Tuan/Puan bagi membantu menjayakan majlis ini. Sumbangan minimum adalah RM10 dan ke atas. Segala sumbangan serta sokongan Tuan/Puan amat kami hargai.
 </p>
 
 <p>
@@ -1438,6 +1501,38 @@ Berpakaian Batik- Tetamu Jemputan
 </p>
 
 </div>
+
+
+<!-- =========================================
+     QR KOD SUMBANGAN BANK SJAM
+     ========================================= -->
+
+<div class="bank-qr-section">
+
+  <h3 class="bank-qr-title">
+    Sumbangan Melalui QR Kod Bank
+  </h3>
+
+  <p class="bank-qr-description">
+    Tuan/Puan juga boleh membuat sumbangan
+    secara dalam talian melalui QR Kod di bawah.
+  </p>
+
+  <img
+    src="https://drive.google.com/thumbnail?id=1fWDwm43a8cWOYce2Zm7K61rEZHd9MDSJ&sz=w800"
+    alt="QR Kod Sumbangan Bank SJAM"
+    class="bank-qr-image"
+    loading="lazy"
+  >
+
+  <p class="bank-qr-note">
+    Sila imbas QR Kod menggunakan aplikasi
+    perbankan pilihan anda. Terima kasih atas
+    sumbangan dan sokongan anda.
+  </p>
+
+</div>
+
 
 <!-- Pilihan Pautan Google Apps Script -->
             <div class="form-group">

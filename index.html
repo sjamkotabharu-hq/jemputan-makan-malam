@@ -2088,15 +2088,14 @@ musicToggleBtn.addEventListener(
     /* =========================================
        3. KELOLAAN BORANG RSVP & JADUAL
        ========================================= */    
+
 function renderGuestTable() {
 
   guestTableBody.innerHTML = '';
 
-  // Hanya paparkan dua status yang digunakan sekarang
-const senaraiPaparan = guestState.filter((guest) =>
-  guest.status === 'Hadir (Seorang)' ||
-  guest.status === 'Tidak Dapat Hadir'
-);
+  // Paparkan semua rekod pengesahan
+  const senaraiPaparan = guestState;
+
   let jumlahHadir = 0;
 
   if (senaraiPaparan.length === 0) {
@@ -2107,27 +2106,45 @@ const senaraiPaparan = guestState.filter((guest) =>
 
   senaraiPaparan.forEach((guest) => {
 
+    const statusAsal = String(guest.status || '').trim();
+
+    const statusNormal = statusAsal.toLowerCase();
+
+    const tidakHadir =
+      statusNormal.includes('tidak');
+
     const pasangan =
-  guest.status === 'Hadir (Bersama Pasangan)';
+      statusNormal.includes('pasangan') ||
+      statusNormal.includes('berpasangan');
 
-const seorang =
-  guest.status === 'Hadir (Seorang)';
+    const hadir =
+      statusNormal.startsWith('hadir') &&
+      !tidakHadir;
 
-const bilangan = pasangan ? 2 : seorang ? 1 : 0;
-
-const badgeClass = pasangan
-  ? 'status-pasangan'
-  : seorang
-    ? 'status-hadir'
-    : 'status-maaf';
-
-const statusPaparan = pasangan
-  ? 'Hadir (Berpasangan)'
-  : seorang
-    ? 'Hadir (Seorang Diri)'
-    : 'Tidak Hadir';
+    // Kiraan jumlah tetamu sebenar
+    const bilangan = tidakHadir
+      ? 0
+      : hadir
+        ? pasangan ? 2 : 1
+        : 0;
 
     jumlahHadir += bilangan;
+
+    const badgeClass = tidakHadir
+      ? 'status-maaf'
+      : hadir
+        ? pasangan
+          ? 'status-pasangan'
+          : 'status-hadir'
+        : '';
+
+    const statusPaparan = tidakHadir
+      ? 'Tidak Hadir'
+      : hadir
+        ? pasangan
+          ? 'Hadir (Berpasangan)'
+          : 'Hadir (Seorang Diri)'
+        : statusAsal || 'Status Tidak Diketahui';
 
     const tr = document.createElement('tr');
 
@@ -2151,6 +2168,7 @@ const statusPaparan = pasangan
 
   });
 
+  // Paparkan jumlah keseluruhan yang hadir
   counterHadir.textContent = `${jumlahHadir} orang`;
 
 }
@@ -2491,6 +2509,7 @@ if (bakiMasa <= 0) {
 </script>
 </body>
 </html>
+
 
 
 

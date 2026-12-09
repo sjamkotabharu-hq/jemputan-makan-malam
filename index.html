@@ -1072,7 +1072,6 @@ select.form-control {
   }
 }
 
-
 /* =========================================
    BANNER MAJLIS MAKAN MALAM AMAL SJAM
    RESPONSIF TELEFON, TABLET DAN PC
@@ -1098,12 +1097,12 @@ select.form-control {
 /* Paparan telefon */
 @media (max-width: 520px) {
 
-  .banner-majlis {
+.banner-majlis {
     width: 100%;
     margin: 12px auto 20px auto;
   }
 
-  .banner-majlis-img {
+.banner-majlis-img {
     width: 100%;
     height: auto;
     border-radius: 8px;
@@ -1191,163 +1190,132 @@ select.form-control {
 
 @media (max-width: 520px) {
 
-  .countdown-section {
+.countdown-section {
     padding: 20px 10px;
     margin: 5px auto 25px;
     border-radius: 14px;
   }
 
-  .countdown-container {
+.countdown-container {
     gap: 6px;
   }
 
-  .countdown-box {
+.countdown-box {
     padding: 12px 3px;
     border-radius: 10px;
   }
 
-  .countdown-box small {
+.countdown-box small {
     font-size: 9px;
     letter-spacing: 0.5px;
   }
 
 }
 
-
 /* =========================================
-   PAPARAN SAMBUTAN SELEPAS COUNTDOWN TAMAT
+   NOTIS PENUTUPAN RSVP - SJAM
    ========================================= */
 
-.countdown-welcome {
-  padding: 28px 15px;
-  text-align: center;
-  animation: welcomeFadeIn 1.2s ease both;
+.rsvp-closed-notice {
+  display: none;
+  align-items: center;
+  gap: 24px;
+  padding: 30px;
+  margin: 10px 0 30px;
+  background: linear-gradient(
+    135deg,
+    #fffdf8 0%,
+    #fdf5e4 100%
+  );
+  border: 1px solid rgba(212, 163, 75, 0.55);
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(22, 37, 59, 0.06);
 }
 
-.welcome-icon {
-  font-size: 42px;
-  color: #c49a45;
-  margin-bottom: 15px;
-  animation: welcomeFloat 2.5s ease-in-out infinite;
+.rsvp-closed-icon {
+  width: 76px;
+  height: 76px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--gold-button);
+  color: #65450d;
+  border-radius: 50%;
+  font-size: 2rem;
+  box-shadow: 0 5px 15px rgba(212, 163, 75, 0.2);
 }
 
-.welcome-label {
-  font-family: 'Cinzel', serif;
-  color: #a47a2e;
-  font-size: clamp(18px, 4vw, 25px);
-  letter-spacing: 2px;
-  margin-bottom: 8px;
+.rsvp-closed-content {
+  flex: 1;
 }
 
-.welcome-title {
+.rsvp-closed-label {
+  display: inline-block;
+  color: #987020;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+  margin-bottom: 7px;
+}
+
+.rsvp-closed-content h2 {
   font-family: 'Playfair Display', serif;
-  color: #17283b;
-  font-size: clamp(21px, 5vw, 30px);
-  font-weight: 700;
-  line-height: 1.35;
-  margin-bottom: 12px;
-}
-
-.welcome-message {
-  color: #576574;
-  font-size: 0.9rem;
-  line-height: 1.8;
-  max-width: 480px;
-  margin: 0 auto;
-}
-
-.welcome-motto {
-  color: #a47a2e;
-  font-family: 'Playfair Display', serif;
-  font-style: italic;
-  margin-top: 18px;
-  font-size: 1rem;
-}
-
-@keyframes welcomeFadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(15px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes welcomeFloat {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-7px);
-  }
-}
-
-
-
-/* =========================================
-   QR KOD SUMBANGAN BANK SJAM
-   RESPONSIF TELEFON, TABLET DAN PC
-   ========================================= */
-
-.bank-qr-section {
-  grid-column: 1 / -1;
-  width: 100%;
-  margin: 12px auto 20px auto;
-  padding: 20px 16px;
-  text-align: center;
-  background: #fdfaf2;
-  border: 1px solid rgba(212, 163, 75, 0.4);
-  border-radius: 14px;
-}
-
-.bank-qr-title {
-  font-size: 1.05rem;
-  font-weight: 700;
+  font-size: 1.65rem;
+  line-height: 1.3;
   color: var(--navy-dark);
-  margin-bottom: 6px;
+  margin-bottom: 10px;
 }
 
-.bank-qr-description {
-  font-size: 0.88rem;
+.rsvp-closed-content p {
   color: var(--text-muted);
-  margin-bottom: 14px;
+  font-size: 0.92rem;
+  line-height: 1.7;
 }
 
-.bank-qr-image {
-  display: block;
-  width: 230px;
-  max-width: 75vw;
-  height: auto;
-  margin: 0 auto;
-  padding: 8px;
-  background: #ffffff;
-  border: 1px solid #e5e7eb;
-  border-radius: 10px;
-  object-fit: contain;
+.rsvp-closed-thanks {
+  margin-top: 10px;
+  font-weight: 700;
+  color: #987020 !important;
 }
 
-.bank-qr-note {
-  font-size: 0.82rem;
-  color: #64748b;
-  margin-top: 12px;
-  line-height: 1.5;
+/* Kawalan paparan apabila RSVP ditutup */
+
+#rsvpArea[data-rsvp-closed="true"] .rsvp-header-flex,
+#rsvpArea[data-rsvp-closed="true"] #rsvpForm {
+  display: none !important;
 }
 
-/* Telefon kecil */
+#rsvpArea[data-rsvp-closed="true"] .rsvp-closed-notice {
+  display: flex;
+}
+
+/* Paparan apabila RSVP dibuka semula */
+
+#rsvpArea[data-rsvp-closed="false"] .rsvp-closed-notice {
+  display: none;
+}
+
 @media (max-width: 520px) {
-  .bank-qr-section {
-    padding: 18px 12px;
+
+  .rsvp-closed-notice {
+    flex-direction: column;
+    text-align: center;
+    padding: 25px 18px;
+    gap: 16px;
   }
 
-  .bank-qr-image {
-    width: 220px;
-    max-width: 75vw;
+  .rsvp-closed-icon {
+    width: 68px;
+    height: 68px;
+    font-size: 1.7rem;
   }
+
+  .rsvp-closed-content h2 {
+    font-size: 1.4rem;
+  }
+
 }
-
-
 
 </style>
 </head>
@@ -1369,8 +1337,6 @@ select.form-control {
           </button>
                   </div>
 
-
-
 <!-- =========================================
      BANNER RASMI MAJLIS MAKAN MALAM AMAL
      SJAM KAWASAN KELANTAN UTARA 2026
@@ -1378,15 +1344,14 @@ select.form-control {
 
 <div class="banner-majlis">
 
-  <img
-    src="https://drive.google.com/thumbnail?id=1ItftjfY6eNfKjh3PHDLhYMe-EHnyq2GH&amp;sz=w1600"
+<img
+    src="https://drive.google.com/thumbnail?id=1ItftjfY6eNfKjh3PHDLhYMe-EHnyq2GH&sz=w1600"
     alt="Banner Rasmi Majlis Makan Malam Amal SJAM Kota Bharu 2026"
     class="banner-majlis-img"
     loading="eager"
   >
 
 </div>
-
 
 <!-- Teks Aluan -->
         <p class="invitation-intro" id="textIntro">
@@ -1404,43 +1369,43 @@ select.form-control {
 
 <div class="countdown-section" id="countdownSection">
 
-  <h2>COUNTDOWN TO THE EVENT</h2>
+<h2>COUNTDOWN TO THE EVENT</h2>
 
-  <p class="countdown-subtitle">
+<p class="countdown-subtitle">
     Menjelang Majlis Makan Malam Amal 2026
   </p>
 
-  <div class="countdown-container">
+<div class="countdown-container">
 
-    <div class="countdown-box">
+<div class="countdown-box">
       <span id="countDays">00</span>
       <small>HARI</small>
     </div>
 
-    <div class="countdown-box">
+<div class="countdown-box">
       <span id="countHours">00</span>
       <small>JAM</small>
     </div>
 
-    <div class="countdown-box">
+<div class="countdown-box">
       <span id="countMinutes">00</span>
       <small>MINIT</small>
     </div>
 
-    <div class="countdown-box">
+<div class="countdown-box">
       <span id="countSeconds">00</span>
       <small>SAAT</small>
     </div>
 
-  </div>
+</div>
 
-  <p class="countdown-footer">
+<p class="countdown-footer">
     ✦ Seikhlas Hati, Sejuta Harapan ✦
   </p>
 
 </div>
 
-<!-- TAMAT COUNTDOWN --> 
+<!-- TAMAT COUNTDOWN -->
 
 <!-- Kad Maklumat Utama (Tarikh, Masa, Tempat) -->
         <div class="event-info-cards">
@@ -1465,7 +1430,6 @@ select.form-control {
               <div class="info-val" id="textTime">7:30 Malam</div>
             </div>
           </div>
-
 
 <!-- Tempat -->
 <div class="info-card">
@@ -1501,7 +1465,6 @@ Berpakaian Batik- Tetamu Jemputan
 
 </div>
 
-
 <!-- Butang Navigasi Cepat telah dibuang -->
       </div>
     </section>
@@ -1525,7 +1488,6 @@ Berpakaian Batik- Tetamu Jemputan
         <div class="timeline-track-line"></div>
         <div class="timeline-steps">
 
-
 <!-- Langkah 1 -->
 <div class="step-item">
   <div class="step-icon-bubble">
@@ -1534,13 +1496,12 @@ Berpakaian Batik- Tetamu Jemputan
   <div class="step-time">08:15 PM</div>
   <div class="step-name">Ketibaan</div>
   <div class="step-desc-primary">
-    Ketibaan Tetamu &amp; Dif-Dif Kehormat
+    Ketibaan Tetamu & Dif-Dif Kehormat
   </div>
   <div class="step-desc-secondary">
     Tetamu mengambil tempat duduk di dalam dewan utama.
   </div>
 </div>
-
 
 <!-- Langkah 2 -->
 <div class="step-item">
@@ -1548,14 +1509,14 @@ Berpakaian Batik- Tetamu Jemputan
     <i class="fa-solid fa-microphone-lines"></i>
   </div>
 
-  <div class="step-time">08:20 PM</div>
+<div class="step-time">08:20 PM</div>
 
-  <div class="step-desc-primary">
+<div class="step-desc-primary">
     Nyanyian Lagu Negaraku,
     Lagu Selamat Sultan dan Lagu Rasmi SJAM
   </div>
 
-  <div class="step-desc-secondary">
+<div class="step-desc-secondary">
     Bacaan doa pembuka majlis.
   </div>
 </div>
@@ -1566,17 +1527,17 @@ Berpakaian Batik- Tetamu Jemputan
     <i class="fa-solid fa-bell-concierge"></i>
   </div>
 
-  <div class="step-time">08:30 PM</div>
+<div class="step-time">08:30 PM</div>
 
-  <div class="step-name">
+<div class="step-name">
     Jamuan dan Ucapan Perasmian
   </div>
 
-  <div class="step-desc-primary">
-    Jamuan Makan Malam &amp; Persembahan Multimedia
+<div class="step-desc-primary">
+    Jamuan Makan Malam & Persembahan Multimedia
   </div>
 
-  <div class="step-desc-secondary">
+<div class="step-desc-secondary">
     Nikmati hidangan istimewa sambil dihiburkan muzik latar.
   </div>
 </div>
@@ -1589,7 +1550,7 @@ Berpakaian Batik- Tetamu Jemputan
   <div class="step-time">09:30 PM</div>
   <div class="step-name">Cabutan Bertuah</div>
   <div class="step-desc-primary">
-    Cabutan Bertuah &amp; Penyampaian Anugerah Khas
+    Cabutan Bertuah & Penyampaian Anugerah Khas
   </div>
   <div class="step-desc-secondary">
     Sesi penyampaian hadiah dan penghargaan peserta/penyokong.
@@ -1604,7 +1565,7 @@ Berpakaian Batik- Tetamu Jemputan
   <div class="step-time">11:00 PM</div>
   <div class="step-name">Bersurai</div>
   <div class="step-desc-primary">
-    Sesi Bergambar &amp; Bersurai
+    Sesi Bergambar & Bersurai
   </div>
   <div class="step-desc-secondary">
     Majlis bersurai dengan penuh kesyukuran.
@@ -1616,16 +1577,17 @@ Berpakaian Batik- Tetamu Jemputan
     </section>
 
 <!-- ==================== BAHAGIAN PENGESAHAN RSVP ==================== -->
-    <section class="rsvp-section" id="rsvpArea">
-      <div class="rsvp-card-box">
+    <section class="rsvp-section" id="rsvpArea" data-rsvp-closed="true">    
+
+  <div class="rsvp-card-box">
 
 <div class="rsvp-header-flex">
-          
+
 <div class="rsvp-title-group">
 
-  <h2>Borang Pengesahan Kehadiran</h2>
+<h2>Borang Pengesahan Kehadiran</h2>
 
-  <p>
+<p>
     Sila lengkapkan maklumat berikut
     bagi tujuan pengesahan kehadiran majlis.
   </p>
@@ -1643,6 +1605,44 @@ Berpakaian Batik- Tetamu Jemputan
             </div>
           </div>
         </div>
+
+<!-- =========================================
+     NOTIS RASMI PENUTUPAN RSVP
+     ========================================= -->
+
+<div class="rsvp-closed-notice" role="status" aria-live="polite">
+
+  <div class="rsvp-closed-icon">
+    <i class="fa-solid fa-clipboard-check"></i>
+  </div>
+
+  <div class="rsvp-closed-content">
+
+    <span class="rsvp-closed-label">
+      PENGESAHAN KEHADIRAN
+    </span>
+
+    <h2>
+      Borang Pengesahan Kehadiran Telah Ditutup
+    </h2>
+
+    <p>
+      Dimaklumkan bahawa jumlah tetamu bagi Majlis
+      Makan Malam Amal SJAM Kota Bharu 2026 telah
+      mencukupi. Oleh itu, borang pengesahan
+      kehadiran tidak lagi menerima sebarang
+      penyertaan baharu.
+    </p>
+
+    <p class="rsvp-closed-thanks">
+      Terima kasih atas perhatian dan kerjasama anda.
+    </p>
+
+  </div>
+
+</div>
+
+<!-- TAMAT NOTIS PENUTUPAN RSVP -->
 
 <!-- Borang RSVP -->
         <form id="rsvpForm">
@@ -1669,84 +1669,64 @@ Berpakaian Batik- Tetamu Jemputan
 <!-- Status Kehadiran -->
 <div class="form-group">
   <label for="statusKehadiran">Status Kehadiran *</label>
-  <select id="statusKehadiran" class="form-control" required>
-  <option value="" disabled selected>
-    -- Pilih Status Kehadiran --
-  </option>
 
-  <option value="Hadir (Seorang)">
-    Hadir (Seorang Diri)
-  </option>
+<select id="statusKehadiran" class="form-control" required>
 
-  <option value="Tidak Dapat Hadir">
-    Tidak Hadir
-  </option>
+<option value="" disabled selected>
+      -- Pilih Status Kehadiran --
+    </option>
+
+<option value="Hadir (Seorang)">
+      Hadir (Seorang Diri)
+    </option>
+
+<option value="Hadir (Bersama Pasangan)">
+      Hadir (Berpasangan)
+    </option>
+
+<option value="Hadir (Wakil)">
+      Hadir (Wakil)
+    </option>
+
+<option value="Tidak Dapat Hadir">
+      Tidak Hadir
+    </option>
+
 </select>
 </div>
 
-<!-- Jabatan / Hospital / Jawatan -->
+<!-- Nama Wakil -->
+<div class="form-group"
+     id="ruangNamaWakil"
+     style="display: none;">
+
+<label for="namaWakil">
+    Nama Penuh Wakil *
+  </label>
+
+<input
+    type="text"
+    id="namaWakil"
+    class="form-control"
+    placeholder="Masukkan nama penuh wakil"
+    maxlength="120"
+  >
+
+</div>
+
+<!-- Syarikat / Jabatan / Hospital / Jawatan -->
 <div class="form-group">
-  <label for="alahanMakanan">Jabatan / Hospital / Jawatan</label>
-  <input
+  <label for="alahanMakanan">
+    Syarikat / Jabatan / Hospital / Jawatan
+  </label>
+
+<input
     type="text"
     id="alahanMakanan"
     class="form-control"
-    placeholder="Cth: Jabatan Kecemasan / Hospital Kota Bharu / Jururawat"
+    placeholder="Cth: Nama Syarikat / Jabatan / Hospital / Jawatan"
   >
 </div>
-
-<!-- Permohonan Sumbangan Ikhlas -->
-<div style="
-  grid-column: 1 / -1;
-  margin-top: 8px;
-  margin-bottom: 8px;
-  color: #c62828;
-  font-size: 0.95rem;
-  font-weight: 600;
-  line-height: 1.8;
-  text-align: left;
-">
-
-  
-<p style="margin-bottom: 10px;">
-  * Dengan segala hormatnya, kami memohon sumbangan ikhlas daripada Tuan/Puan bagi membantu menjayakan majlis ini. Sumbangan minimum adalah RM20 dan ke atas. Segala sumbangan serta sokongan Tuan/Puan amat kami hargai.
-</p>
-<p>
-  * Sumbangan boleh dibuat secara tunai di kaunter pendaftaran atau melalui QR Kod seperti di bawah. Sekiranya bayaran dibuat melalui QR Kod, sila kongsikan bukti transaksi kepada pegawai yang berkenaan untuk tujuan rekod dan pengesahan. Terima kasih.
-</p>
-</div>
-
-
-<!-- =========================================
-     QR KOD SUMBANGAN BANK SJAM
-     ========================================= -->
-
-<div class="bank-qr-section">
-
-  <h3 class="bank-qr-title">
-    Sumbangan Melalui QR Kod Bank
-  </h3>
-
-  <p class="bank-qr-description">
-    Tuan/Puan juga boleh membuat sumbangan
-    secara dalam talian melalui QR Kod di bawah.
-  </p>
-
-  <img
-    src="https://drive.google.com/thumbnail?id=1fWDwm43a8cWOYce2Zm7K61rEZHd9MDSJ&sz=w800"
-    alt="QR Kod Sumbangan Bank SJAM"
-    class="bank-qr-image"
-    loading="lazy"
-  >
-
-  <p class="bank-qr-note">
-    Sila imbas QR Kod menggunakan aplikasi
-    perbankan pilihan anda. Terima kasih atas
-    sumbangan dan sokongan anda.
-  </p>
-
-</div>
-
 
 <!-- Pilihan Pautan Google Apps Script -->
             <div class="form-group">
@@ -1889,7 +1869,44 @@ const firebaseReady = Promise.all([
 
     /* Elemen DOM */
     const rsvpForm = document.getElementById('rsvpForm');
-    const guestTableBody = document.getElementById('guestTableBody');
+const rsvpArea = document.getElementById('rsvpArea');
+
+const statusKehadiranInput =
+  document.getElementById('statusKehadiran');
+
+const ruangNamaWakil =
+  document.getElementById('ruangNamaWakil');
+
+const namaWakilInput =
+  document.getElementById('namaWakil');
+
+// Papar atau sembunyikan ruangan wakil
+function kemasKiniNamaWakil() {
+
+  const isWakil =
+    statusKehadiranInput.value === 'Hadir (Wakil)';
+
+  ruangNamaWakil.style.display =
+    isWakil ? 'flex' : 'none';
+
+  namaWakilInput.required = isWakil;
+
+  if (!isWakil) {
+    namaWakilInput.value = '';
+  }
+
+}
+
+// Aktif apabila status ditukar
+statusKehadiranInput.addEventListener(
+  'change',
+  kemasKiniNamaWakil
+);
+
+// Semak status semasa halaman dimuatkan
+kemasKiniNamaWakil();
+
+const guestTableBody = document.getElementById('guestTableBody');
     const emptyRowPlaceholder = document.getElementById('emptyRowPlaceholder');
     const counterHadir = document.getElementById('counterHadir');
     const successBanner = document.getElementById('successBanner');
@@ -2088,14 +2105,17 @@ musicToggleBtn.addEventListener(
     /* =========================================
        3. KELOLAAN BORANG RSVP & JADUAL
        ========================================= */    
-
 function renderGuestTable() {
 
   guestTableBody.innerHTML = '';
 
-  // Paparkan semua rekod pengesahan
-  const senaraiPaparan = guestState;
-
+  // Hanya paparkan dua status yang digunakan sekarang
+  const senaraiPaparan = guestState.filter((guest) =>
+  guest.status === 'Hadir (Seorang)' ||
+  guest.status === 'Hadir (Bersama Pasangan)' ||
+  guest.status === 'Hadir (Wakil)' ||
+  guest.status === 'Tidak Dapat Hadir'
+);
   let jumlahHadir = 0;
 
   if (senaraiPaparan.length === 0) {
@@ -2106,53 +2126,47 @@ function renderGuestTable() {
 
   senaraiPaparan.forEach((guest) => {
 
-    const statusAsal = String(guest.status || '').trim();
-
-    const statusNormal = statusAsal.toLowerCase();
-
-    const tidakHadir =
-      statusNormal.includes('tidak');
-
     const pasangan =
-      statusNormal.includes('pasangan') ||
-      statusNormal.includes('berpasangan');
+  guest.status === 'Hadir (Bersama Pasangan)';
 
-    const hadir =
-      statusNormal.startsWith('hadir') &&
-      !tidakHadir;
+const seorang =
+  guest.status === 'Hadir (Seorang)';
 
-    // Kiraan jumlah tetamu sebenar
-    const bilangan = tidakHadir
-      ? 0
-      : hadir
-        ? pasangan ? 2 : 1
-        : 0;
+const wakil =
+  guest.status === 'Hadir (Wakil)';
 
+const bilangan = pasangan
+  ? 2
+  : (seorang || wakil) ? 1 : 0;
+
+const badgeClass = pasangan
+  ? 'status-pasangan'
+  : (seorang || wakil)
+    ? 'status-hadir'
+    : 'status-maaf';
+
+const statusPaparan = pasangan
+  ? 'Hadir (Berpasangan)'
+  : wakil
+    ? 'Hadir (Wakil)'
+    : seorang
+      ? 'Hadir (Seorang Diri)'
+      : 'Tidak Hadir';
     jumlahHadir += bilangan;
-
-    const badgeClass = tidakHadir
-      ? 'status-maaf'
-      : hadir
-        ? pasangan
-          ? 'status-pasangan'
-          : 'status-hadir'
-        : '';
-
-    const statusPaparan = tidakHadir
-      ? 'Tidak Hadir'
-      : hadir
-        ? pasangan
-          ? 'Hadir (Berpasangan)'
-          : 'Hadir (Seorang Diri)'
-        : statusAsal || 'Status Tidak Diketahui';
 
     const tr = document.createElement('tr');
 
-    tr.innerHTML = `
-      <td>
-        <strong>${escapeHtml(guest.nama)}</strong>
-      </td>
+const wakilPaparan = wakil && guest.namaWakilPaparan
+  ? `<small style="display:block; margin-top:4px; color:#64748b;">
+       Wakil: ${escapeHtml(guest.namaWakilPaparan)}
+     </small>`
+  : '';
 
+tr.innerHTML = `
+  <td>
+    <strong>${escapeHtml(guest.nama)}</strong>
+    ${wakilPaparan}
+  </td>
       <td>
         <span class="badge-status ${badgeClass}">
           ${escapeHtml(statusPaparan)}
@@ -2168,7 +2182,6 @@ function renderGuestTable() {
 
   });
 
-  // Paparkan jumlah keseluruhan yang hadir
   counterHadir.textContent = `${jumlahHadir} orang`;
 
 }
@@ -2188,17 +2201,38 @@ function escapeHtml(string) {
 rsvpForm.addEventListener('submit', async function(e) {
   e.preventDefault();
 
+ // SEKAT PENGHANTARAN APABILA RSVP DITUTUP
+
+  if (rsvpArea.dataset.rsvpClosed === 'true') {
+
+    showAppModal(
+      "Pengesahan Kehadiran Ditutup",
+      "Maaf, jumlah tetamu bagi majlis ini telah mencukupi. Borang pengesahan kehadiran tidak lagi menerima penyertaan.",
+      "warning"
+    );
+
+    return;
+  }
+
   const nama = document.getElementById('namaTetamu').value.trim();
   const emel = document.getElementById('emelTetamu').value.trim();
   const tel = document.getElementById('telefonTetamu').value.trim();
   const status = document.getElementById('statusKehadiran').value;
-  const diet = document.getElementById('alahanMakanan').value.trim();
+
+const namaWakil =
+  document.getElementById('namaWakil').value.trim();
+
+const diet = document.getElementById('alahanMakanan').value.trim();
 
   if (
-    nama.length < 2 || nama.length > 120 ||
-    tel.length < 9 || tel.length > 20 ||
-    emel.length > 254 || diet.length > 180
-  ) {
+  nama.length < 2 || nama.length > 120 ||
+  tel.length < 9 || tel.length > 20 ||
+  emel.length > 254 || diet.length > 180 ||
+  (
+    status === 'Hadir (Wakil)' &&
+    (namaWakil.length < 2 || namaWakil.length > 120)
+  )
+) {
     showAppModal(
       "Maklumat Tidak Lengkap",
       "Sila semak nama, nombor telefon dan maklumat yang dimasukkan.",
@@ -2234,17 +2268,29 @@ batch.set(rekodRef, {
   emel: emel,
   tel: tel,
   status: status,
+
+  namaWakil: status === 'Hadir (Wakil)'
+    ? namaWakil
+    : '',
+
   diet: diet || "Tiada",
   createdAt: firestore.serverTimestamp()
 });
-
 // Paparan awam - nama diringkaskan
 batch.set(paparanRef, {
-  namaPaparan: nama.charAt(0).toUpperCase() + "***",
+
+  namaPaparan:
+    nama.charAt(0).toUpperCase() + "***",
+
+  namaWakilPaparan:
+    status === 'Hadir (Wakil)'
+      ? namaWakil.charAt(0).toUpperCase() + "***"
+      : "",
+
   status: status,
   createdAt: firestore.serverTimestamp()
-});
 
+});
 await batch.commit();
     
     successBanner.classList.add('show');
@@ -2254,6 +2300,7 @@ await batch.commit();
     }, 5000);
 
     rsvpForm.reset();
+kemasKiniNamaWakil();
 
     showAppModal(
   "Pengesahan Berjaya!",
@@ -2262,18 +2309,22 @@ await batch.commit();
 );
 
   } catch (error) {
-    console.error("Ralat Firebase:", error);
 
-    showAppModal(
-      "Gagal Menyimpan",
-      "Rekod tidak berjaya disimpan. Sila cuba semula.",
-      "warning"
-    );
+  console.error("Ralat Firebase:", error);
 
-  } finally {
-    btn.disabled = false;
-    btn.innerHTML = asalBtn;
-  }
+  const kodRalat = error?.code || "unknown";
+
+  showAppModal(
+    "Gagal Menyimpan",
+    "Kod ralat Firebase: " + kodRalat +
+    ". Sila maklumkan kod ini kepada pentadbir.",
+    "warning"
+  );
+
+} finally {
+  btn.disabled = false;
+  btn.innerHTML = asalBtn;
+}
 });
 
     
@@ -2339,9 +2390,10 @@ window.onload = async function() {
           : null;
 
         return {
-          nama: data.namaPaparan || 'Tetamu',
-          status: data.status,
-          tarikhMasa: tarikh
+  nama: data.namaPaparan || 'Tetamu',
+  namaWakilPaparan: data.namaWakilPaparan || '',
+  status: data.status,
+  tarikhMasa: tarikh
             ? tarikh.toLocaleString('ms-MY', {
                 timeZone: 'Asia/Kuala_Lumpur'
               })
@@ -2371,7 +2423,6 @@ window.onload = async function() {
   }
 };
 
-
 /* =========================================
    COUNTDOWN LIVE MAJLIS MAKAN MALAM AMAL
    12 DISEMBER 2026 - 7:30 MALAM
@@ -2381,14 +2432,14 @@ window.onload = async function() {
 (function mulaCountdownMajlis() {
 
   const tarikhMajlis = new Date(
-   "2026-12-12T19:30:00+08:00"
+    "2026-12-12T19:30:00+08:00"
   ).getTime();
-
-  let pemasaCountdown = null;
 
   function kemaskiniCountdown() {
 
-    const bakiMasa = tarikhMajlis - Date.now();
+    const sekarang = Date.now();
+
+    const bakiMasa = tarikhMajlis - sekarang;
 
     const hariElement =
       document.getElementById("countDays");
@@ -2412,52 +2463,24 @@ window.onload = async function() {
       !saatElement ||
       !countdownSection
     ) {
-      if (pemasaCountdown !== null) {
-        clearInterval(pemasaCountdown);
-      }
       return;
     }
 
-    
-// Apabila countdown tamat
-if (bakiMasa <= 0) {
+    if (bakiMasa <= 0) {
 
-  countdownSection.innerHTML = `
-    <div class="countdown-welcome">
+      countdownSection.innerHTML = `
+        <h2>MAJLIS MAKAN MALAM AMAL</h2>
+        <p class="countdown-footer">
+          Majlis telah bermula!
+          <br>
+          Seikhlas Hati, Sejuta Harapan
+        </p>
+      `;
 
-      <div class="welcome-icon">
-        <i class="fa-solid fa-champagne-glasses"></i>
-      </div>
+      clearInterval(pemasaCountdown);
 
-      <h2 class="welcome-label">
-        SELAMAT DATANG
-      </h2>
-
-      <h3 class="welcome-title">
-        MAJLIS MAKAN MALAM AMAL 2026
-      </h3>
-
-      <p class="welcome-message">
-        Terima kasih atas kehadiran dan sokongan
-        Tuan/Puan. Semoga majlis ini berlangsung
-        dengan penuh keberkatan dan meninggalkan
-        kenangan yang indah.
-      </p>
-
-      <p class="welcome-motto">
-        ✦ Seikhlas Hati, Sejuta Harapan ✦
-      </p>
-
-    </div>
-  `;
-
-  if (pemasaCountdown !== null) {
-    clearInterval(pemasaCountdown);
-    pemasaCountdown = null;
-  }
-
-  return;
-}
+      return;
+    }
 
     const hari = Math.floor(
       bakiMasa / (1000 * 60 * 60 * 24)
@@ -2492,28 +2515,17 @@ if (bakiMasa <= 0) {
 
   }
 
-  // Paparan pertama
+  // Paparan pertama sebaik sahaja halaman dibuka
   kemaskiniCountdown();
 
-  // Mulakan timer hanya jika majlis belum bermula
-  if (Date.now() < tarikhMajlis) {
-
-    pemasaCountdown = setInterval(
-      kemaskiniCountdown,
-      1000
-    );
-
-  }
+  // Kemaskini setiap satu saat
+  const pemasaCountdown = setInterval(
+    kemaskiniCountdown,
+    1000
+  );
 
 })();
 </script>
 </body>
 </html>
-
-
-
-
-
-
-
 
